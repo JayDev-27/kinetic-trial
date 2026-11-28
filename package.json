@@ -1,0 +1,16 @@
+{
+  "name": "kinetic-trial",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/model.test.js",
+    "test:browser": "playwright test"
+  },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": { "@playwright/test": "1.65.1", "vite": "8.4.0" }
+}
