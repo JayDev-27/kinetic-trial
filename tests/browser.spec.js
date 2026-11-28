@@ -52,6 +52,17 @@ test('records twelve primary inputs under reduced motion', async ({ page }, test
   }
   await expect(page.locator('.metric strong')).toHaveText(['12 / 12', '12 / 12', '0 / 12']);
   await expect(page.locator('#run-label')).toContainText('RECORDED RUN');
+
+  await page.getByLabel('Trial', { exact: true }).selectOption('4');
+  await page.getByRole('button', { name: 'Start run' }).click();
+  await page.getByRole('button', { name: 'Cancel run' }).click();
+  await expect(page.getByLabel('Trial', { exact: true })).toHaveValue('4');
+  const downloaded = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export JSON' }).click();
+  const file = await downloaded;
+  const data = JSON.parse(await fs.readFile(await file.path(), 'utf8'));
+  expect(data.source).toBe('recorded');
+  expect(data.records).toHaveLength(12);
 });
 
 test('operates with WebGL unavailable and cancels an active run', async ({ page }) => {

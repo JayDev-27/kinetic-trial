@@ -90,6 +90,7 @@ function stopRun(message) {
   overlay.hidden = false;
   counter.textContent = `0 / ${TRIAL_COUNT}`;
   setControls(false);
+  results.hidden = report === null;
   setStationNote(message);
 }
 
