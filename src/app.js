@@ -179,6 +179,18 @@ function showReport(data) {
   trial.replaceChildren(...data.records.map((record, index) => {
     return new Option(`Trial ${index + 1} · ${outcomeLabels[record.outcome]}`, index);
   }));
+  get('run-strip').replaceChildren(...data.records.map((record, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = String(index + 1).padStart(2, '0');
+    button.dataset.outcome = record.outcome;
+    button.setAttribute('aria-label', 'Replay trial ' + (index + 1) + ', ' + outcomeLabels[record.outcome]);
+    button.addEventListener('click', () => {
+      trial.value = String(index);
+      selectTrial();
+    });
+    return button;
+  }));
   const changed = data.records.findIndex(record => record.outcome === 'trail');
   trial.value = changed < 0 ? 0 : changed;
   const replayBoard = get('replay-board');
@@ -189,6 +201,9 @@ function showReport(data) {
 }
 
 function selectTrial() {
+  for (const [index, button] of [...get('run-strip').children].entries()) {
+    button.setAttribute('aria-pressed', String(index === Number(trial.value)));
+  }
   const record = report.records[Number(trial.value)];
   time.max = record.trial.duration;
   outcome.textContent = outcomeLabels[record.outcome];
@@ -255,10 +270,16 @@ get('export').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-if (!reducedMotion.matches) {
-  import('./diagram.js').then(({ mountDiagram }) => {
-    if (!reducedMotion.matches) mountDiagram(get('diagram'), get('diagram-canvas'), reducedMotion);
-  }).catch(() => {
-    // Keep the inline schematic if the enhancement cannot load.
-  });
+async function enhanceDiagram() {
+  if (reducedMotion.matches) return;
+  try {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
+    if (!context) return;
+    const { mountDiagram } = await import('./diagram.js');
+    if (!reducedMotion.matches) mountDiagram(get('diagram'), get('diagram-canvas'), reducedMotion, canvas, context);
+  } catch {
+    // The inline schematic remains available.
+  }
 }
+void enhanceDiagram();

@@ -3,53 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101522">
+  <meta name="theme-color" content="#131512">
   <meta name="description" content="A browser experiment for replaying moving-target clicks and comparing exact and swept hitboxes.">
   <title>Kinetic Trial — Moving target lab</title>
 </head>
 <body>
   <a class="skip-link" href="#lab">Skip to experiment</a>
   <header class="shell masthead">
-    <a class="wordmark" href="#" aria-label="Kinetic Trial home"><span class="brandmark" aria-hidden="true">◉</span> Kinetic Trial</a>
+    <a class="wordmark" href="#" aria-label="Kinetic Trial home"><span class="brandmark" aria-hidden="true">⌖</span> Kinetic Trial</a>
     <nav aria-label="Main"><a href="#lab">Experiment</a><a href="#method">Method</a></nav>
   </header>
   <main>
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> MOVING TARGET LAB</p>
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> POINTER EXPERIMENT</p>
         <h1 id="hero-title">The space<br>
         between <em>clicks.</em></h1>
-        <p>Click twelve targets. Then replay the same input under two hitbox rules and see which misses become hits.</p>
+        <p>Aim at twelve targets, then scrub each click to see where two scoring rules disagree.</p>
         <a class="button primary" href="#lab">Open the experiment <span aria-hidden="true">↘</span></a>
       </div>
+      <dl class="run-spec"><div><dt>Targets per run</dt><dd>12</dd></div><div><dt>Swept window</dt><dd>120 <small>ms</small></dd></div></dl>
       <figure class="diagram" id="diagram">
+        <p class="scope-label">Hitbox trajectory</p>
         <div class="diagram-grid" aria-hidden="true"></div>
         <svg class="schematic" viewBox="0 0 560 360" aria-hidden="true">
-          <g fill="none" stroke="#35445b">
+          <g fill="none" stroke="#68755c">
             <ellipse cx="280" cy="177" rx="201" ry="90" transform="rotate(-22 280 177)"/>
             <ellipse cx="280" cy="177" rx="157" ry="66" transform="rotate(-22 280 177)"/>
             <ellipse cx="280" cy="177" rx="117" ry="45" transform="rotate(-22 280 177)"/>
             <path d="M280 28V322M38 177H522" stroke-dasharray="3 6"/>
           </g>
-          <path d="M116 257 353 147" fill="none" stroke="#8ff7cf" stroke-width="2" stroke-dasharray="3 8"/>
-          <path d="M281 180 353 147" fill="none" stroke="#8ff7cf" stroke-width="34" stroke-linecap="round" opacity=".15"/>
-          <circle cx="353" cy="147" r="18" fill="#8ff7cf" fill-opacity=".17" stroke="#8ff7cf" stroke-width="2"/>
-          <circle cx="353" cy="147" r="4" fill="#8ff7cf"/>
-          <path d="M285 146v30m-15-15h30" stroke="#ffb182" stroke-width="2"/>
+          <path d="M116 257 353 147" fill="none" stroke="#e0fc57" stroke-width="2" stroke-dasharray="3 8"/>
+          <path d="M281 180 353 147" fill="none" stroke="#e0fc57" stroke-width="34" stroke-linecap="round" opacity=".15"/>
+          <circle cx="353" cy="147" r="18" fill="#e0fc57" fill-opacity=".17" stroke="#e0fc57" stroke-width="2"/>
+          <circle cx="353" cy="147" r="4" fill="#e0fc57"/>
+          <path d="M285 146v30m-15-15h30" stroke="#ffab80" stroke-width="2"/>
         </svg>
         <div class="diagram-canvas" id="diagram-canvas" aria-hidden="true"></div>
         <figcaption><span>Hitbox at click</span><span class="key-trail">Previous 120 ms</span><span class="key-click">Click position</span></figcaption>
       </figure>
     </section>
     <section class="lab shell" id="lab" aria-labelledby="lab-title" tabindex="-1">
-      <div class="lab-head"><div><p class="eyebrow">INTERACTION EXPERIMENT</p><h2 id="lab-title">Capture a run</h2></div><span class="privacy"><span class="signal" aria-hidden="true"></span> Input stays in this tab</span></div>
+      <div class="lab-head"><div><p class="eyebrow">LIVE CAPTURE</p><h2 id="lab-title">Capture a run</h2></div><span class="privacy"><span class="signal" aria-hidden="true"></span> Input stays in this tab</span></div>
       <div class="lab-layout">
         <div class="station">
           <div class="station-head"><span id="station-label">TARGET FIELD</span><strong id="counter">0 / 12</strong></div>
           <div class="board" id="board" aria-label="Target field" aria-describedby="field-instructions">
             <div id="target" class="target" hidden aria-hidden="true"></div>
             <div id="overlay" class="board-overlay">
-              <strong>Ready when you are.</strong>
+              <strong>Target field idle</strong>
               <span id="field-instructions">Click or tap each target once before it disappears.</span>
             </div>
           </div>
@@ -69,6 +71,7 @@
       <section id="results" class="results" aria-labelledby="results-title" hidden>
         <div class="results-head"><div><p class="eyebrow" id="run-label"></p><h2 id="results-title" tabindex="-1">Replay the run</h2></div><button class="button secondary" id="export" type="button">Export JSON <span aria-hidden="true">↓</span></button></div>
         <div class="metrics" id="metrics"></div>
+        <nav class="run-strip" aria-label="Recorded trial sequence" id="run-strip"></nav>
         <div class="replay-layout">
           <div class="station replay-station">
             <div class="station-head"><span>TRIAL REPLAY</span><strong id="outcome"></strong></div>

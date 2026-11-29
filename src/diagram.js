@@ -1,12 +1,9 @@
 import * as THREE from 'three';
 
-const mint = 0x8ff7cf;
-const peach = 0xffb182;
+const mint = 0xe0fc57;
+const peach = 0xffab80;
 
-export function mountDiagram(figure, container, motionPreference) {
-  const canvas = document.createElement('canvas');
-  const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
-  if (!context) return;
+export function mountDiagram(figure, container, motionPreference, canvas, context) {
 
   const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -43,11 +40,37 @@ export function mountDiagram(figure, container, motionPreference) {
   }
 
   for (const [rx, ry, z] of [[3.94, 2.11, -.18], [3.32, 1.67, 0], [2.68, 1.21, .18], [2.03, .77, .33]]) {
-    plane.add(ring(rx, ry, z, 0x7495ae, .46));
+    plane.add(ring(rx, ry, z, 0xafc193, .46));
   }
-  plane.add(line([[-4.38, 0], [4.38, 0]], 0x91afc7, .36, true));
-  plane.add(line([[0, -2.58], [0, 2.58]], 0x91afc7, .36, true));
+  plane.add(line([[-4.38, 0], [4.38, 0]], 0xc8dbad, .36, true));
+  plane.add(line([[0, -2.58], [0, 2.58]], 0xc8dbad, .36, true));
   plane.add(line([[-3.83, -.52, .41], [3.83, -.52, .41]], mint, .72, true));
+
+  const platen = new THREE.Mesh(
+    new THREE.CylinderGeometry(1, 1, 1, 96).rotateX(Math.PI / 2),
+    new THREE.MeshStandardMaterial({ color: 0x334337, metalness: .27, roughness: .48 })
+  );
+  platen.scale.set(4.22, 2.35, .20);
+  platen.position.z = -.38;
+  plane.add(platen);
+  plane.add(ring(4.22, 2.35, -.27, 0xaabd94, .72));
+  scene.add(new THREE.HemisphereLight(0xe7efc9, 0x28352c, 1.4));
+  const light = new THREE.DirectionalLight(0xf3f7e3, 2.3);
+  light.position.set(-3, 5, 7);
+  scene.add(light);
+
+  // All etched divisions share one draw call.
+  const ticks = [];
+  for (let division = 0; division < 72; division++) {
+    const angle = division * Math.PI / 36;
+    const length = division % 6 === 0 ? .22 : .08;
+    const x = Math.cos(angle);
+    const y = Math.sin(angle);
+    ticks.push(3.94 * x, 2.11 * y, -.18, (3.94 + length) * x, (2.11 + length) * y, -.18);
+  }
+  const tickGeometry = new THREE.BufferGeometry();
+  tickGeometry.setAttribute('position', new THREE.Float32BufferAttribute(ticks, 3));
+  plane.add(new THREE.LineSegments(tickGeometry, new THREE.LineBasicMaterial({ color: 0xcad7b4 })));
 
   const trace = new THREE.Group();
   trace.position.set(0, -.52, .41);
